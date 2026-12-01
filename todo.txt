@@ -2,4 +2,7 @@ update README.md to reflect the changes.
 like removal of the log clean up and timeouts
 and the addition of the interactive and pty states
 
-also should add in some how to in the plugins so agent know how to properly use the interactive states
+also should add in some "how to" in the plugins so agents know how to properly use the interactive states.
+
+biggies... simplify the proccess id's from the agant side. there is no need to for an agent to correctly recite an arbitraty 36 character sequence.
+  maybe just let that table converter live in memory. so the ID's still function but the agent only sees a sequential increase from 1 that it interacts with (keep the id in process status reporting but not in how the agent calls for that status.
