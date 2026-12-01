@@ -1,0 +1,5 @@
+update README.md to reflect the changes.
+like removal of the log clean up and timeouts
+and the addition of the interactive and pty states
+
+also should add in some how to in the plugins so agent know how to properly use the interactive states
