@@ -1,4 +1,6 @@
 """A list of basic shell commands"""
+# 3-5 argument tuples in this order (name, command, description, interactive true/false, ptty true/false)
+# the last 2 options default to false if missing.
 # uncomment  to enable command visibility
 from pathlib import Path
 from dynamic_shell_server import CommandSpec
@@ -36,10 +38,19 @@ def register(server, runtime):
         ("shell_cp", "cp", "Copy files or directories." ),
         ("shell_mv", "mv", "Move or rename files."),
         ("shell_rm", "rm", "Remove files or directories. Dangerous!"),
-#        ("shell_sudo", "sudo", "usage= echo 'password' | sudo -S command"),    # dangerous for a few reasons. can leave root password visible
+#        ("shell_sudo", "sudo", "Super User Do"),    # dangerous for a few reasons.
     ]
-    for name, executable, description in commands:
-        runtime.register_command(
-            server,
-            CommandSpec(name, executable, description),
-        )
+    for entry in commands:
+        if len(entry) == 3:
+            name, executable, description = entry
+            spec = CommandSpec(name, executable, description)
+        elif len(entry) == 4:
+            name, executable, description, interactive = entry
+            spec = CommandSpec(name, executable, description, interactive)
+        elif len(entry) == 5:
+            name, executable, description, interactive, use_pty = entry
+            spec = CommandSpec(name, executable, description, interactive, use_pty)
+        else:
+            raise ValueError(f"Expected 3, 4, or 5 items in command tuple, got {len(entry)}: {entry!r}")
+
+        runtime.register_command(server, spec)

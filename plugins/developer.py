@@ -1,5 +1,6 @@
 """Developer toolchain, interpreters, and compilers."""
-# uncomment to enable function visability
+# 3-5 argument tuples in this order (name, command, description, interactive true/false, ptty true/false)
+# uncomment  to enable command visibility
 from dynamic_shell_server import CommandSpec
 
 def register(server, runtime):
@@ -8,6 +9,7 @@ def register(server, runtime):
         ("shell_ps", "ps", "process status. example 'ps faux'"),
         # --- Runtimes ---
         ("shell_python3", "python3", "Run Python. Arbitrary code execution!"),
+        ("shell_python3_pty", "python3", "Run Python interactively with pty. Arbitrary code execution!", "true" ,"true"),
 #        ("shell_node", "node", "Node.js JavaScript runtime."),
 #        ("shell_lua", "lua", "Lua interpreter."),
 #        ("shell_ruby", "ruby", "Ruby interpreter."),
@@ -32,10 +34,22 @@ def register(server, runtime):
 #        ("shell_git_log", "git log", "Show commit logs."),
 #        ("shell_git_branch", "git branch", "List, create, or delete branches."),
 #        ("shell_git_commit", "git commit", "Record changes to the repository."),
+
+
+#        ("shell_sudo", "sudo", "Super User Do"),    # dangerous for a few reasons.
     ]
 
-    for name, executable, description in commands:
-        runtime.register_command(
-            server,
-            CommandSpec(name, executable, description),
-        )
+    for entry in commands:
+        if len(entry) == 3:
+            name, executable, description = entry
+            spec = CommandSpec(name, executable, description)
+        elif len(entry) == 4:
+            name, executable, description, interactive = entry
+            spec = CommandSpec(name, executable, description, interactive)
+        elif len(entry) == 5:
+            name, executable, description, interactive, use_pty = entry
+            spec = CommandSpec(name, executable, description, interactive, use_pty)
+        else:
+            raise ValueError(f"Expected 3, 4, or 5 items in command tuple, got {len(entry)}: {entry!r}")
+
+        runtime.register_command(server, spec)

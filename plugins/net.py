@@ -1,5 +1,6 @@
 """Network Tools"""
-# uncommon to enable function visibility.
+# 3-5 argument tuples in this order (name, command, description, interactive true/false, ptty true/false)
+# uncomment  to enable command visibility
 from dynamic_shell_server import CommandSpec
 
 def register(server, runtime):
@@ -24,8 +25,17 @@ def register(server, runtime):
         ("shell_nc", "nc", "Arbitrary TCP and UDP connections and listens (netcat)."),
     ]
 
-    for name, executable, description in commands:
-        runtime.register_command(
-            server,
-            CommandSpec(name, executable, description),
-        )
+    for entry in commands:
+        if len(entry) == 3:
+            name, executable, description = entry
+            spec = CommandSpec(name, executable, description)
+        elif len(entry) == 4:
+            name, executable, description, interactive = entry
+            spec = CommandSpec(name, executable, description, interactive)
+        elif len(entry) == 5:
+            name, executable, description, interactive, use_pty = entry
+            spec = CommandSpec(name, executable, description, interactive, use_pty)
+        else:
+            raise ValueError(f"Expected 3, 4, or 5 items in command tuple, got {len(entry)}: {entry!r}")
+
+        runtime.register_command(server, spec)
