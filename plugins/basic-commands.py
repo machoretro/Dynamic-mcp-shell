@@ -1,29 +1,42 @@
-"""A list of basic shell commands and their default permissions"""
-# using deny blacklists the tool from running even if it asks and you agree, so the defult it to set allow then pick your risk instead of full blacklisting, because if full blacklisting why both having the entry?
+"""A list of basic shell commands"""
+# uncomment  to enable command visibility
 from pathlib import Path
 from dynamic_shell_server import CommandSpec
 
 def register(server, runtime):
     commands = [
-        ("shell_ls", "ls", "List directory contents."),
-        ("shell_grep", "grep", "Search text with grep."),
-        ("shell_ripgrep", "rg", "an ultra-fast, regex-based recursive search tool that automatically respects .gitignore and skips binary/hidden files, enabling rapid, low-noise code and text discovery across large repositories."),
-        ("shell_find", "find", "Find files and directories."),
+        # text processing tools ---
+
+#        ("shell_grep", "grep", "Search text with grep."),
+        ("shell_ripgrep", "rg", "regex-based recursive search tool. grep replacment"),
+        ("shell_sed", "sed", "filter and transform text streams"),
+#        ("shell_ack", "ack", "search tool. grep replacement"),
+        ("shell_jq", "jq", "a tool for processing JSON inputs."),
+        ("shell_sort", "sort", "Sort lines of text files."),
+#        ("shell_uniq", "uniq", "Report or omit repeated lines."),
+        ("shell_wc", "wc", "Count lines, words, and bytes."),
+#        ("shell_cut", "cut", "Remove sections from each line of files."),
+        ("shell_tr", "tr", "Translate or delete characters."),
+#        ("shell_column", "column", "Format input into multiple columns/tables."),
         ("shell_cat", "cat", "Read file contents."),
         ("shell_head", "head", "Read the beginning of files."),
         ("shell_tail", "tail", "Read the end of files."),
-        ("shell_diff", "diff", "Compare files line by line."),
-        ("shell_pwd", "pwd", "Print the working directory."),
-        ("shell_stat", "stat", "Display file metadata."),
-        ("shell_wc", "wc", "Count lines, words, and bytes."),
+#        ("shell_diff", "diff", "Compare files line by line."),
+
+        # File system tools ---
+#        ("shell_pwd", "pwd", "Print the working directory."),
+#        ("shell_basename", "basename", "Strip directory and suffix from filenames."),
+#        ("shell_dirname", "dirname", "Strip non-directory suffix from file path."),
+#        ("shell_find", "find", "Find files and directories."),
+#        ("shell_stat", "stat", "Display file metadata."),
         ("shell_file", "file", "Identify file types."),
         ("shell_mkdir", "mkdir", "Create directories."),
+        ("shell_ls", "ls", "List directory contents."),
+#        ("shell_cd", "cd", "Change working directory." ),    # might not work as working directory is preset
         ("shell_cp", "cp", "Copy files or directories." ),
         ("shell_mv", "mv", "Move or rename files."),
-        ("shell_rm", "rm", "Remove files or directories. Dangerous"),
-        ("shell_curl", "curl", "Make HTTP requests with curl. Network access"),
-        ("shell_wget", "wget", "Download resources with wget. Network access"),
-        ("shell_jq", "jq", "a tool for processing JSON inputs."),
+        ("shell_rm", "rm", "Remove files or directories. Dangerous!"),
+#        ("shell_sudo", "sudo", "usage= echo 'password' | sudo -S command"),    # dangerous for a few reasons. can leave root password visible
     ]
     for name, executable, description in commands:
         runtime.register_command(
